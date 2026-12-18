@@ -62,7 +62,7 @@ func (coinA MultiStakingCoin) SafeAdd(coinB MultiStakingCoin) (MultiStakingCoin,
 	// amountAB = amountA + amountB
 	amountAB := amountA.Add(amountB)
 	// weightAB = (weightA * amountA + weightB * amountB) / (amountA + amountB)
-	weightAB := ((weightA.MulInt(amountA)).Add(weightB.MulInt(amountB))).QuoInt(amountAB)
+	weightAB := weightA.MulInt(amountA).Add(weightB.MulInt(amountB)).QuoInt(amountAB)
 
 	return NewMultiStakingCoin(coinA.Denom, amountAB, weightAB), nil
 }
